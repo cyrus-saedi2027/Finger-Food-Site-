@@ -1,0 +1,166 @@
+/* ==========================================================================
+   01 · TOKENS
+   Every colour, radius, shadow, duration and space on the site comes from
+   here. Screens never contain raw values.
+   Signature idea: "the bite" — a circular notch taken out of a shape.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Estedad";
+  src: url("../fonts/estedad-arabic.woff2") format("woff2-variations"),
+       url("../fonts/estedad-arabic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Estedad";
+  src: url("../fonts/estedad-latin.woff2") format("woff2-variations"),
+       url("../fonts/estedad-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Registered so the bite can animate smoothly */
+@property --bite {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --bite-2 {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---- Surfaces: each with the text that is allowed to sit on it ---- */
+  --page: #F5EFE4;          /* warm cream */
+  --page-ink: #1E1A15;      /* 15.1:1 */
+  --page-muted: #675C50;    /* 5.7:1  */
+  --page-faint: #958A7B;    /* decorative only */
+
+  --card: #FFFCF6;
+  --sunken: #ECE3D3;        /* muted on sunken = 5.1:1 */
+
+  --inverse: #1C1814;       /* espresso */
+  --inverse-2: #26201A;
+  --inverse-ink: #F3EADB;   /* 14.8:1 */
+  --inverse-muted: #B5A994; /* 7.6:1  */
+  --inverse-faint: #8A7F70;
+
+  /* ---- One accent: paprika ---- */
+  --accent: #C8401F;        /* fill; text on it = accent-ink 4.7:1 */
+  --accent-ink: #FFF8F0;
+  --accent-text: #A9361A;   /* accent as small text on light surfaces 5.7:1 */
+  --accent-on-dark: #E8603C;/* accent as text on inverse 5.2:1 */
+  --accent-soft: #F6DCCF;
+
+  /* ---- Scene tints (chapter backgrounds, illustration only) ---- */
+  --tint-peach: #F3D9C6;
+  --tint-sage: #DCE2CF;
+  --tint-sand: #EADFC6;
+  --tint-rose: #F1DCD6;
+
+  /* ---- Illustration palette (never used for UI) ---- */
+  --art-bun: #D8914A;
+  --art-crust: #C97F3C;
+  --art-cheese: #EDB440;
+  --art-herb: #6F8A3E;
+  --art-cream: #F7EEDC;
+
+  /* ---- Lines (tinted from ink, never grey) ---- */
+  --line: rgb(30 26 21 / 0.09);
+  --line-strong: rgb(30 26 21 / 0.17);
+  --line-inverse: rgb(243 234 219 / 0.12);
+
+  /* ---- Status: never the accent ---- */
+  --positive: #36703F;
+  --positive-bg: rgb(54 112 63 / 0.12);
+  --warning: #8A5410;
+  --warning-bg: rgb(201 132 30 / 0.15);
+  --danger: #A8281F;
+  --danger-bg: rgb(168 40 31 / 0.09);
+
+  /* ---- Radius tracks element size ---- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --r-full: 999px;
+
+  /* ---- The bite ---- */
+  --bite-r: 36px;           /* notch radius on cards */
+  --bite-c: 34px;           /* notch centre, inset from the corner */
+
+  /* ---- Shadows: warm-tinted, four intents ---- */
+  --shadow-soft: 0 14px 30px -22px rgb(74 46 20 / 0.45);
+  --shadow-card: 0 26px 50px -32px rgb(74 46 20 / 0.55);
+  --shadow-lifted: 0 40px 80px -36px rgb(74 46 20 / 0.6);
+  --shadow-float: 0 50px 100px -40px rgb(60 38 18 / 0.5);
+
+  /* ---- Type: one family, ratio ≈ 1.333, fluid ---- */
+  --font: "Estedad", "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --fs-md: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --fs-lg: clamp(1.3125rem, 1.18rem + 0.6vw, 1.75rem);
+  --fs-xl: clamp(1.75rem, 1.45rem + 1.4vw, 2.75rem);
+  --fs-2xl: clamp(2.125rem, 1.6rem + 2.6vw, 3.875rem);
+  --fs-hero: clamp(2.6rem, 1.7rem + 4.4vw, 5.5rem);
+
+  --lh-tight: 1.32;
+  --lh-snug: 1.6;
+  --lh-body: 1.9;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 640;
+  --fw-bold: 800;
+
+  /* ---- Space: groups ≥ 2× the gap inside them ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 2.5rem);
+  --container: 1240px;
+  --container-narrow: 760px;
+  --header-h: 76px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-pop: linear(0, 0.134 3.8%, 0.418 7.7%, 0.716 11.5%, 0.949 15.4%, 1.089 19.2%, 1.144 23.1%, 1.139 26.9%, 1.103 30.8%, 1.058 34.6%, 1.019 38.5%, 0.993 42.3%, 0.981 46.2%, 0.978 50%, 0.982 53.8%, 0.989 57.7%, 0.995 61.5%, 1 65.4%, 1.002 69.2%, 1.003 73.1%, 1.002 80.8%, 1);
+  --ease-soft: linear(0, 0.086 3.8%, 0.274 7.7%, 0.487 11.5%, 0.681 15.4%, 0.834 19.2%, 0.941 23.1%, 1.008 26.9%, 1.042 30.8%, 1.054 34.6%, 1.052 38.5%, 1.043 42.3%, 1.031 46.2%, 1.02 50%, 1.011 53.8%, 1.005 57.7%, 1 61.5%, 0.998 65.4%, 0.997 73.1%, 0.999 84.6%, 1);
+  --d-fast: 160ms;
+  --d-base: 280ms;
+  --d-slow: 560ms;
+  --d-xslow: 900ms;
+
+  /* ---- Layering map (the only z-index values allowed) ---- */
+  --z-raised: 2;
+  --z-sticky: 40;
+  --z-header: 50;
+  --z-dropdown: 60;
+  --z-scrim: 80;
+  --z-drawer: 90;
+  --z-toast: 100;
+  --z-dialog: 110;
+}

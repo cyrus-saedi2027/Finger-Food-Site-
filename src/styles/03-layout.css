@@ -1,0 +1,180 @@
+/* ==========================================================================
+   03 · LAYOUT PRIMITIVES
+   Breakpoints follow content: ~40em (single → double column),
+   ~60em (navigation and two-up layouts), ~75em (wide grids).
+   ========================================================================== */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  width: min(100% - 2 * var(--gutter), var(--container-narrow));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+}
+
+.section--tight {
+  padding-block: calc(var(--section-y) * 0.6);
+}
+
+.section--flush-top {
+  padding-top: 0;
+}
+
+.section--sunken {
+  background: var(--sunken);
+}
+
+.section--inverse {
+  background: var(--inverse);
+  color: var(--inverse-ink);
+  -webkit-font-smoothing: auto;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--s-4));
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--s-3));
+}
+
+.split {
+  display: grid;
+  gap: var(--s-7);
+  align-items: center;
+}
+
+@media (min-width: 60em) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-8);
+  }
+
+  .split--wide-start {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .split--wide-end {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap, var(--s-6) var(--s-5));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 260px)), 1fr));
+}
+
+/* ---- Section heading block ---- */
+.section-head {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: clamp(var(--s-7), 4vw, var(--s-8));
+  max-width: 46rem;
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+.section-head--row {
+  max-width: none;
+  grid-template-columns: 1fr;
+  align-items: end;
+}
+
+@media (min-width: 60em) {
+  .section-head--row {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.section-title {
+  font-size: var(--fs-2xl);
+  letter-spacing: 0;
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
+.section--inverse .section-title em {
+  color: var(--accent-on-dark);
+}
+
+.lead {
+  font-size: var(--fs-md);
+  line-height: 1.85;
+  color: var(--page-muted);
+  max-width: 60ch;
+}
+
+.section--inverse .lead {
+  color: var(--inverse-muted);
+}
+
+/* ---- Eyebrow: a small label with the bitten dot ---- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--accent-text);
+  line-height: 1.4;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  -webkit-mask: radial-gradient(circle 4.5px at 92% 12%, #0000 96%, #000 100%);
+  mask: radial-gradient(circle 4.5px at 92% 12%, #0000 96%, #000 100%);
+}
+
+.section--inverse .eyebrow,
+.on-dark .eyebrow {
+  color: var(--accent-on-dark);
+}
+
+.muted {
+  color: var(--page-muted);
+}
+
+.section--inverse .muted {
+  color: var(--inverse-muted);
+}
+
+.small {
+  font-size: var(--fs-sm);
+}
+
+.xsmall {
+  font-size: var(--fs-xs);
+}
+
+.center {
+  text-align: center;
+}
+
+.mt-auto {
+  margin-top: auto;
+}
