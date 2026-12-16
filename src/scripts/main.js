@@ -180,18 +180,22 @@
     var b = e.target.closest("[data-step]");
     if (!b) return;
     var wrap = b.closest(".stepper");
+    if (!wrap) return;
     var input = $("input", wrap);
     if (!input) return;
-    var step = Number(input.step) || 1, min = Number(input.min) || 0, max = Number(input.max) || 99999;
+    var step = Number(input.getAttribute("step")) || 1, min = Number(input.getAttribute("min")) || 0, max = Number(input.getAttribute("max")) || 99999;
     var v = Number(L.toEn(input.value)) || min;
     v = Math.min(max, Math.max(min, v + Number(b.getAttribute("data-step")) * step));
-    input.value = v;
+    input.value = L.faDigits(v);
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });
 
   /* ---------- Phone & digit inputs accept Persian digits ---------- */
   document.addEventListener("input", function (e) {
     var t = e.target;
+    if (t.matches && t.matches("[data-num-input]")) {
+      t.value = L.faDigits(L.toEn(t.value).replace(/\D/g, ""));
+    }
     if (t.matches && t.matches("[data-digits]")) {
       var pos = t.selectionStart;
       t.value = L.toEn(t.value).replace(/[^\d\s-]/g, "");

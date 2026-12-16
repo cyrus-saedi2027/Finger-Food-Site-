@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+    <ellipse cx="100" cy="178" rx="46" ry="9" fill="#4A2E14" opacity=".13"/>
+    <rect x="104" y="18" width="8" height="70" rx="4" fill="#D9482B" transform="rotate(12 108 54)"/>
+    <path d="M105 22l7 2M103 34l7 2M101 46l7 2M99 58l7 2" stroke="#fff" stroke-width="3" stroke-linecap="round" transform="rotate(12 108 54)"/>
+    
+  <clipPath id="cupclip-70"><path d="M56 70H144L138 166a6 6 0 0 1-6 6H68a6 6 0 0 1-6-6z"/></clipPath>
+  <g clip-path="url(#cupclip-70)">
+      <rect x="40" y="70" width="130" height="120" fill="#F8DD82" opacity=".85"/>
+      <rect x="68" y="92" width="22" height="22" rx="5" fill="#fff" opacity=".55" transform="rotate(14 79 103)"/>
+      <rect x="98" y="110" width="22" height="22" rx="5" fill="#fff" opacity=".5" transform="rotate(-10 109 121)"/>
+      <path d="M70 140c8-6 18-6 26 0M100 150c6-4 14-4 20 0" stroke="#7E9A47" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+  <path d="M56 70H144L138 166a6 6 0 0 1-6 6H68a6 6 0 0 1-6-6z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M62 78L70 160" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="100" cy="70" rx="44" ry="5" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>
+    <circle cx="140" cy="72" r="20" fill="#F2C94C"/>
+    <circle cx="140" cy="72" r="16" fill="#F8DD82"/>
+    <g stroke="#F2C94C" stroke-width="2"><path d="M140 58v28M126 72h28M130 62l20 20M150 62l-20 20"/></g>
+    <path d="M64 66c4-10 12-14 20-12-2 8-10 12-20 12z" fill="#7E9A47"/></svg>

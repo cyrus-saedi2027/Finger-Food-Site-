@@ -220,6 +220,7 @@
 
 .chip[aria-pressed="true"],
 .chip[aria-checked="true"],
+.chip[aria-selected="true"],
 .chip.is-active {
   background: var(--page-ink);
   color: var(--page);

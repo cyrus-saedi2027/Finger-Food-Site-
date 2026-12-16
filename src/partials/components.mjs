@@ -131,7 +131,7 @@ export const postCard = (u, p, { lead = false, i = 0, h = "h3" } = {}) => `
 </article>`;
 
 /* The party planner (home teaser and full page share this markup). */
-export const planner = (u, events, { full = false } = {}) => `
+export const planner = (u, events, { full = false, selected = "parties" } = {}) => `
 <div class="planner" data-planner data-full="${full ? 1 : 0}">
   <form class="planner__controls" onsubmit="return false">
     <fieldset class="planner__group segmented-wrap" style="border:0;padding:0;margin:0">
@@ -139,7 +139,7 @@ export const planner = (u, events, { full = false } = {}) => `
       <div class="segmented">
         ${events
           .map(
-            (e, i) => `<label><input type="radio" name="event" value="${e.key}"${i === 1 ? " checked" : ""}><span>${icon(e.icon)}${e.short}</span></label>`
+            (e, i) => `<label><input type="radio" name="event" value="${e.key}"${e.key === selected ? " checked" : ""}><span>${icon(e.icon)}${e.short}</span></label>`
           )
           .join("")}
       </div>

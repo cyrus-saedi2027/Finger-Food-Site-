@@ -87,6 +87,7 @@
 
 .menu-group__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s-4);
@@ -546,6 +547,7 @@
 }
 
 .cart-line__total {
+  white-space: nowrap;
   font-weight: var(--fw-bold);
   text-align: end;
 }

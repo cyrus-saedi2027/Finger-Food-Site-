@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+    <ellipse cx="100" cy="178" rx="70" ry="9" fill="#4A2E14" opacity=".13"/>
+    
+      <path d="M22 140l34-14 34 14v14l-34 14-34-14z" fill="#C79250"/>
+      <path d="M22 140l34-14 34 14-34 14z" fill="#F0CB8D"/>
+      <path d="M22 145l34 14 34-14M22 150l34 14 34-14" stroke="#E3B46E" stroke-width="2" fill="none"/>
+      <path d="M40 140l16-6 16 6-16 6z" fill="#B7C98A"/>
+      <g fill="#93AA62"><circle cx="52" cy="139" r="1.6"/><circle cx="61" cy="141" r="1.6"/></g>
+      <path d="M84 140l34-14 34 14v14l-34 14-34-14z" fill="#C79250"/>
+      <path d="M84 140l34-14 34 14-34 14z" fill="#F0CB8D"/>
+      <path d="M84 145l34 14 34-14M84 150l34 14 34-14" stroke="#E3B46E" stroke-width="2" fill="none"/>
+      <path d="M102 140l16-6 16 6-16 6z" fill="#B7C98A"/>
+      <g fill="#93AA62"><circle cx="114" cy="139" r="1.6"/><circle cx="123" cy="141" r="1.6"/></g>
+      <path d="M53 108l34-14 34 14v14l-34 14-34-14z" fill="#C79250"/>
+      <path d="M53 108l34-14 34 14-34 14z" fill="#F0CB8D"/>
+      <path d="M53 113l34 14 34-14M53 118l34 14 34-14" stroke="#E3B46E" stroke-width="2" fill="none"/>
+      <path d="M71 108l16-6 16 6-16 6z" fill="#B7C98A"/>
+      <g fill="#93AA62"><circle cx="83" cy="107" r="1.6"/><circle cx="92" cy="109" r="1.6"/></g></svg>

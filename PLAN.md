@@ -1,6 +1,6 @@
 # Finger-food site: work in progress
 
-Status: paused at the user's request. This file records the decisions made so far and the remaining work, so the next session can continue without re-deciding anything.
+This file records the design decisions behind the site.
 
 ## Brief (from the user)
 - A finger-food catering site, structured like hellochef.ir (main reference) and styled with the warmth of cafee7.ir, but original.
@@ -31,15 +31,11 @@ index · menu · menu/{slug} (≈26 products) · events · events/{backstage, pa
 7. One large testimonial with switchable tabs.
 8. Paprika call-to-action panel, then the footer.
 
-## Done
-- [x] Fonts copied (`assets/fonts`)
-- [x] `src/styles/01-tokens.css`, `02-base.css`, `03-layout.css`
-- [x] `src/data/icons.mjs`
+## Status
+All 51 pages are built (see README.md for the page list and how to edit content).
+Checked: no console errors or horizontal overflow on any page at 1440 and 390 widths; cart, menu filters, planner, checkout validation and success, tracking, sign-in, FAQ search and contact were exercised in a browser; content stays visible with reduced motion.
 
-## Remaining
-- [ ] Components CSS (buttons, header/mega menu/drawer, footer, dish card, rail, forms, stepper, accordion, toast, dialog, empty states, prose), home CSS, page CSS
-- [ ] Data: site config, menu items (prices are placeholders the owner should edit), events, packages, posts, FAQ, testimonials
-- [ ] SVG art: about 22 flat food illustrations, generated as `assets/img/food/*.svg` by the build; four event scenes; hero stand; 404 cookie
-- [ ] `build.mjs`, partials (layout, header, footer, cards), page templates
-- [ ] JS: core (cart store, toasts with undo), main (header, menus, reveals, marquee), page scripts (menu filters, cart, checkout, planner, gallery, faq, account, track, packages, home)
-- [ ] Verification: Playwright screenshots at 1440 and 390 widths, console errors, contrast, reduced motion. Then commit, push, and publish a preview.
+## Next ideas
+- Replace placeholder brand name, contact details, prices and testimonials with real ones.
+- Connect checkout, SMS sign-in, tracking and the contact form to a backend and payment gateway.
+- Swap illustrations for real food photography where available.

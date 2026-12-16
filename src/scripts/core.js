@@ -11,6 +11,7 @@
 
   var nf = new Intl.NumberFormat("fa-IR");
   var fa = function (n) { return nf.format(n); };
+  var faDigits = function (s) { return String(s).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
   var toEn = function (s) {
     return String(s)
       .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
@@ -148,6 +149,7 @@
     data: DATA,
     byId: byId,
     fa: fa,
+    faDigits: faDigits,
     toEn: toEn,
     million: million,
     url: url,

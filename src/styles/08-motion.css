@@ -36,6 +36,9 @@
     opacity: 1;
     translate: 0 0;
     scale: 1;
+  }
+
+  .js [data-reveal="mask"].is-in {
     clip-path: inset(0 0 0 0 round var(--r-xl));
   }
 
