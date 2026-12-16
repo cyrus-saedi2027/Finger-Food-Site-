@@ -1,0 +1,237 @@
+/* ==========================================================================
+   05 · CTA BAND + FOOTER
+   ========================================================================== */
+
+.cta-band {
+  position: relative;
+  display: grid;
+  gap: var(--s-6);
+  padding: clamp(var(--s-7), 6vw, var(--s-9)) clamp(var(--s-5), 5vw, var(--s-9));
+  border-radius: var(--r-xl);
+  background: var(--accent);
+  color: var(--accent-ink);
+  overflow: hidden;
+  -webkit-mask: radial-gradient(circle 74px at 60px 60px, #0000 calc(100% - 0.6px), #000 100%);
+  mask: radial-gradient(circle 74px at 60px 60px, #0000 calc(100% - 0.6px), #000 100%);
+}
+
+.cta-band-wrap {
+  position: relative;
+}
+
+.cta-band__title {
+  font-size: var(--fs-2xl);
+  max-width: 16ch;
+}
+
+.cta-band__text {
+  font-size: var(--fs-md);
+  max-width: 46ch;
+  opacity: 0.92;
+}
+
+.cta-band .btn--light:hover {
+  --btn-bg: #fff;
+}
+
+.cta-band .btn--ghost {
+  --btn-ink: var(--accent-ink);
+  box-shadow: inset 0 0 0 1.5px rgb(255 248 240 / 0.45);
+}
+
+.cta-band .btn--ghost:hover {
+  --btn-bg: rgb(255 248 240 / 0.1);
+  box-shadow: inset 0 0 0 1.5px var(--accent-ink);
+}
+
+.cta-band__deco {
+  position: absolute;
+  inset-inline-end: -40px;
+  bottom: -60px;
+  width: min(46%, 420px);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* badge that sits in the bite */
+.stamp {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--page-ink);
+  color: var(--page);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.45;
+}
+
+.stamp .icon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent-on-dark);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp .icon {
+    animation: wobble 3.6s var(--ease-in-out) infinite;
+  }
+}
+
+@keyframes wobble {
+  0%, 70%, 100% { rotate: 0deg; }
+  78% { rotate: -12deg; }
+  86% { rotate: 10deg; }
+  94% { rotate: -4deg; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  padding-top: var(--s-9);
+  background: var(--inverse);
+  color: var(--inverse-ink);
+  overflow: hidden;
+  -webkit-font-smoothing: auto;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--s-7) var(--s-6);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.footer-brand {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+  max-width: 34ch;
+}
+
+.footer-brand p {
+  color: var(--inverse-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.9;
+}
+
+@media (min-width: 60em) {
+  .footer-grid {
+    grid-template-columns: 1.5fr repeat(3, 1fr) 1.3fr;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}
+
+.footer-col h2 {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--inverse-muted);
+  margin-bottom: var(--s-4);
+}
+
+.footer-col ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: var(--fs-sm);
+}
+
+.footer-contact {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 60em) {
+  .footer-contact {
+    grid-column: auto;
+  }
+}
+
+.footer-contact li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.7;
+}
+
+.footer-contact .icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  color: var(--accent-on-dark);
+}
+
+.socials {
+  display: flex;
+  gap: var(--s-2);
+  list-style: none;
+}
+
+.socials a {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line-inverse);
+  transition: background-color var(--d-fast), box-shadow var(--d-fast), translate var(--d-base) var(--ease-pop);
+}
+
+.socials a:hover {
+  text-decoration: none;
+  background: rgb(243 234 219 / 0.07);
+  box-shadow: inset 0 0 0 1.5px var(--inverse-ink);
+  translate: 0 -2px;
+}
+
+.socials .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-8);
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line-inverse);
+  font-size: var(--fs-xs);
+  color: var(--inverse-muted);
+}
+
+.footer-bottom ul {
+  display: flex;
+  gap: var(--s-4);
+  list-style: none;
+}
+
+.footer-word {
+  margin-top: var(--s-6);
+  margin-bottom: -0.32em;
+  font-size: clamp(6rem, 24vw, 22rem);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  color: rgb(243 234 219 / 0.05);
+  user-select: none;
+  pointer-events: none;
+}

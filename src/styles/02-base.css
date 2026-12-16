@@ -123,10 +123,7 @@ abbr[title] {
 }
 
 /* Numbers that change must not jitter */
-.num,
-[data-num] {
-  font-variant-numeric: tabular-nums;
-}
+
 
 /* Latin fragments inside Persian copy */
 .ltr {
